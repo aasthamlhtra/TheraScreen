@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>TheraScreen – Dashboard</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #f0f4ff; min-height: 100vh; padding: 40px 20px;
+    }
+    .container { max-width: 860px; margin: 0 auto; }
+
+    /* Top nav */
+    nav {
+      display: flex; align-items: center; justify-content: space-between;
+      background: #fff; border-radius: 16px; padding: 16px 28px;
+      box-shadow: 0 4px 16px rgba(120,100,200,.1); margin-bottom: 32px;
+    }
+    nav .brand { font-size: 20px; font-weight: 700; color: #7c6fcd; }
+    nav a { color: #9e93c8; text-decoration: none; font-size: 14px; font-weight: 500; }
+    nav a:hover { color: #7c6fcd; }
+
+    /* Welcome card */
+    .welcome-card {
+      background: linear-gradient(135deg, #7c6fcd 0%, #a78bfa 100%);
+      border-radius: 20px; padding: 32px 36px; color: white; margin-bottom: 28px;
+    }
+    .welcome-card h1 { font-size: 26px; font-weight: 700; margin-bottom: 6px; }
+    .welcome-card p { opacity: .85; font-size: 15px; }
+
+    /* Grid of info cards */
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
+    .card {
+      background: white; border-radius: 16px; padding: 24px;
+      box-shadow: 0 4px 16px rgba(120,100,200,.08);
+    }
+    .card h3 { font-size: 13px; text-transform: uppercase; letter-spacing: .5px;
+                color: #b0a8d8; margin-bottom: 12px; }
+    .card .value { font-size: 22px; font-weight: 700; color: #3d3560; }
+    .card .sub   { font-size: 13px; color: #9e93c8; margin-top: 4px; }
+
+    /* Therapist card */
+    .therapist-card {
+      background: white; border-radius: 16px; padding: 24px 28px;
+      box-shadow: 0 4px 16px rgba(120,100,200,.08); margin: 28px 0;
+      display: flex; align-items: center; gap: 20px;
+    }
+    .avatar {
+      width: 56px; height: 56px; border-radius: 50%;
+      background: linear-gradient(135deg, #c4b5fd, #a78bfa);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 22px; flex-shrink: 0;
+    }
+    .therapist-info h3 { font-size: 17px; font-weight: 600; color: #3d3560; }
+    .therapist-info p  { font-size: 13px; color: #9e93c8; margin-top: 3px; }
+    .badge {
+      display: inline-block; background: #e8f5e9; color: #388e3c;
+      font-size: 12px; padding: 3px 10px; border-radius: 20px; margin-top: 6px;
+    }
+
+    /* Sessions table */
+    .sessions { background: white; border-radius: 16px; padding: 24px 28px;
+                box-shadow: 0 4px 16px rgba(120,100,200,.08); }
+    .sessions h2 { font-size: 16px; font-weight: 600; color: #3d3560; margin-bottom: 16px; }
+    table { width: 100%; border-collapse: collapse; }
+    th { text-align: left; font-size: 12px; text-transform: uppercase;
+         letter-spacing: .5px; color: #b0a8d8; padding-bottom: 10px; }
+    td { font-size: 14px; color: #4a4470; padding: 10px 0;
+         border-top: 1px solid #f0ecff; }
+    .status-badge {
+      display: inline-block; padding: 3px 10px; border-radius: 20px;
+      font-size: 12px; font-weight: 600;
+    }
+    .scheduled  { background: #e8f0fe; color: #1a73e8; }
+    .completed  { background: #e6f4ea; color: #188038; }
+    .cancelled  { background: #fce8e6; color: #d93025; }
+
+    .empty-state { color: #b0a8d8; font-size: 14px; padding: 16px 0; text-align: center; }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- Nav bar -->
+    <nav>
+      <span class="brand">🧠 TheraScreen</span>
+      <div style="display:flex;gap:24px;align-items:center">
+        <a href="#">Profile</a>
+        <a href="#">Sessions</a>
+        <a href="/auth/logout">Log out</a>
+      </div>
+    </nav>
+
+    <!-- Welcome banner -->
+    <div class="welcome-card">
+      <h1>Welcome back, {{ user.name.split()[0] }} 👋</h1>
+      <p>Here's an overview of your mental wellness journey on TheraScreen.</p>
+    </div>
+
+    <!-- Stats grid -->
+    <div class="grid">
+      <div class="card">
+        <h3>Sessions</h3>
+        <div class="value">{{ sessions | length }}</div>
+        <div class="sub">Upcoming scheduled</div>
+      </div>
+      <div class="card">
+        <h3>Member Since</h3>
+        <div class="value">{{ user.created_at.strftime('%b %Y') }}</div>
+        <div class="sub">{{ user.email }}</div>
+      </div>
+      <div class="card">
+        <h3>Therapy Focus</h3>
+        <div class="value" style="font-size:16px">
+          {{ user.preferred_therapy_type or "Not set" }}
+        </div>
+        <div class="sub">{{ user.therapy_goals[:60] ~ '…' if user.therapy_goals else 'No goals set yet' }}</div>
+      </div>
+    </div>
+
+    <!-- Assigned therapist -->
+    {% if therapist %}
+    <div class="therapist-card">
+      <div class="avatar">👩‍⚕️</div>
+      <div class="therapist-info">
+        <h3>{{ therapist.name }}</h3>
+        <p>{{ therapist.specialization or "General Therapy" }} · {{ therapist.years_of_experience or '—' }} yrs experience</p>
+        <span class="badge">✓ Verified</span>
+      </div>
+    </div>
+    {% else %}
+    <div class="therapist-card" style="justify-content:center;flex-direction:column;text-align:center;gap:8px;">
+      <div style="font-size:32px">🔍</div>
+      <div style="font-weight:600;color:#3d3560">No therapist assigned yet</div>
+      <div style="font-size:13px;color:#9e93c8">Our team will match you with a therapist shortly.</div>
+    </div>
+    {% endif %}
+
+    <!-- Upcoming sessions -->
+    <div class="sessions">
+      <h2>Upcoming Sessions</h2>
+      {% if sessions %}
+      <table>
+        <thead>
+          <tr>
+            <th>Date & Time</th>
+            <th>Duration</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for s in sessions %}
+          <tr>
+            <td>{{ s.scheduled_at.strftime('%d %b %Y, %I:%M %p') }}</td>
+            <td>{{ s.duration_mins }} min</td>
+            <td><span class="status-badge {{ s.status }}">{{ s.status | capitalize }}</span></td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      {% else %}
+      <div class="empty-state">No upcoming sessions scheduled yet.</div>
+      {% endif %}
+    </div>
+
+  </div>
+</body>
+</html>

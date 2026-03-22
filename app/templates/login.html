@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>TheraScreen – Login</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #f0f4ff;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .card {
+      background: #ffffff;
+      border-radius: 20px;
+      box-shadow: 0 8px 32px rgba(120, 100, 200, 0.12);
+      padding: 48px 40px;
+      width: 100%;
+      max-width: 420px;
+    }
+    .logo { text-align: center; margin-bottom: 8px; }
+    .logo span { font-size: 28px; font-weight: 700; color: #7c6fcd; }
+    .logo sub { font-size: 13px; color: #9e93c8; display: block; margin-top: 2px; }
+    h2 { text-align: center; font-size: 20px; color: #3d3560; margin: 24px 0 20px; font-weight: 600; }
+    label { display: block; font-size: 13px; color: #6b6388; margin-bottom: 6px; margin-top: 16px; }
+    input {
+      width: 100%; padding: 12px 14px;
+      border: 1.5px solid #ddd8f5;
+      border-radius: 10px;
+      font-size: 15px; color: #3d3560;
+      background: #faf9ff;
+      outline: none;
+      transition: border 0.2s;
+    }
+    input:focus { border-color: #7c6fcd; background: #fff; }
+    .btn {
+      margin-top: 28px; width: 100%;
+      padding: 13px;
+      background: linear-gradient(135deg, #7c6fcd, #a78bfa);
+      color: white; border: none;
+      border-radius: 12px; font-size: 15px;
+      font-weight: 600; cursor: pointer;
+      transition: opacity 0.2s;
+    }
+    .btn:hover { opacity: 0.9; }
+    .error {
+      background: #fff0f0; border: 1px solid #f5c2c2;
+      color: #c0392b; border-radius: 8px;
+      padding: 10px 14px; font-size: 13px; margin-top: 16px;
+    }
+    .footer { text-align: center; margin-top: 24px; font-size: 13px; color: #9e93c8; }
+    .footer a { color: #7c6fcd; text-decoration: none; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="logo">
+      <span>🧠 TheraScreen</span>
+      <sub>Your safe space for mental wellness</sub>
+    </div>
+    <h2>Welcome back</h2>
+
+    {% if error %}
+      <div class="error">{{ error }}</div>
+    {% endif %}
+
+    <form method="post" action="/auth/login">
+      <label for="username">Username</label>
+      <input type="text" id="username" name="username" placeholder="yourname" required />
+
+      <label for="password">Password</label>
+      <input type="password" id="password" name="password" placeholder="••••••••" required />
+
+      <button class="btn" type="submit">Log In</button>
+    </form>
+
+    <div class="footer">
+      New here? <a href="/auth/register">Create an account</a>
+    </div>
+  </div>
+</body>
+</html>

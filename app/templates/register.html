@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>TheraScreen – Register</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #f0f4ff;
+      min-height: 100vh;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .card {
+      background: #fff; border-radius: 20px;
+      box-shadow: 0 8px 32px rgba(120,100,200,.12);
+      padding: 48px 40px; width: 100%; max-width: 440px;
+    }
+    .logo { text-align: center; margin-bottom: 8px; }
+    .logo span { font-size: 26px; font-weight: 700; color: #7c6fcd; }
+    .logo sub { font-size: 13px; color: #9e93c8; display: block; margin-top: 2px; }
+    h2 { text-align: center; font-size: 20px; color: #3d3560; margin: 20px 0 16px; font-weight: 600; }
+    label { display: block; font-size: 13px; color: #6b6388; margin-bottom: 6px; margin-top: 16px; }
+    input, select {
+      width: 100%; padding: 12px 14px;
+      border: 1.5px solid #ddd8f5; border-radius: 10px;
+      font-size: 15px; color: #3d3560; background: #faf9ff;
+      outline: none; transition: border 0.2s;
+    }
+    input:focus, select:focus { border-color: #7c6fcd; background: #fff; }
+    .btn {
+      margin-top: 28px; width: 100%; padding: 13px;
+      background: linear-gradient(135deg, #7c6fcd, #a78bfa);
+      color: white; border: none; border-radius: 12px;
+      font-size: 15px; font-weight: 600; cursor: pointer;
+      transition: opacity .2s;
+    }
+    .btn:hover { opacity: .9; }
+    .footer { text-align: center; margin-top: 20px; font-size: 13px; color: #9e93c8; }
+    .footer a { color: #7c6fcd; text-decoration: none; font-weight: 600; }
+    .step-badge {
+      display: inline-block; background: #ede9ff; color: #7c6fcd;
+      font-size: 12px; padding: 3px 10px; border-radius: 20px;
+      margin-bottom: 4px;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="logo">
+      <span>🧠 TheraScreen</span>
+      <sub>Your safe space for mental wellness</sub>
+    </div>
+
+    {% if step == 2 %}
+      <!-- Step 2: full details after email verified -->
+      <div style="text-align:center"><span class="step-badge">Step 2 of 2</span></div>
+      <h2>Tell us about you</h2>
+      <form method="post" action="/auth/register/details?email={{ email }}">
+        <label>Full Name</label>
+        <input type="text" name="name" placeholder="Jane Doe" required />
+        <label>Username</label>
+        <input type="text" name="username" placeholder="janedoe" required />
+        <label>Password</label>
+        <input type="password" name="password" placeholder="Create a strong password" required />
+        <button class="btn" type="submit">Create Account</button>
+      </form>
+    {% else %}
+      <!-- Step 1: just the email -->
+      <div style="text-align:center"><span class="step-badge">Step 1 of 2</span></div>
+      <h2>Create your account</h2>
+      <form method="post" action="/auth/register/email">
+        <label>Email Address</label>
+        <input type="email" name="email" placeholder="you@example.com" required />
+        <button class="btn" type="submit">Continue</button>
+      </form>
+    {% endif %}
+
+    <div class="footer">
+      Already have an account? <a href="/auth/login">Log in</a>
+    </div>
+  </div>
+</body>
+</html>

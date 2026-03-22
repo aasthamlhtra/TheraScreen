@@ -1,0 +1,11 @@
+fastapi
+sqlalchemy
+pydantic
+dotenv
+asyncpg
+python-multipart
+jinja2
+pytz
+pwdlib[argon2]
+pyjwt
+pydantic[email]
